@@ -250,7 +250,7 @@
         <main class="form-card" id="formContainer">
             <div class="form-header">
                 <span class="meeting-tag" id="meetingTag"></span>
-                <h1>רפלקציה – מחידה לאפליקציה</h1>
+                <h1>רפלקציה – מתהפכים ומתחברים</h1>
                 <p>לא הגעת למפגש היום? נשמח שתמלא/י בכל זאת – אפשר לדלג על השאלה הראשונה.</p>
             </div>
 
@@ -267,36 +267,30 @@
                 </div>
 
                 <div class="field-group">
-                    <label for="kitten"><span class="num">2.</span>חידת החתול והאפליקציה: מה היית משפר/ת או מוסיף/ה?</label>
-                    <div class="helper-text">באפליקציה עצמה, ברמזים או באתגרים הנוספים. <a href="https://tair-pnini.github.io/riddles/kitten.html" target="_blank" rel="noopener">לחידת החתול</a></div>
-                    <textarea id="kitten" data-col="חידת החתול – שיפורים"></textarea>
+                    <label for="speed"><span class="num">2.</span>ספיד-דייט: את מי פגשת? אילו דברים מעניינים גילית? משהו שבא לך לחלוק?</label>
+                    <div class="helper-text">ספר/י לנו קצת – יש לנו FOMO 🙂<br>
+                        תזכורת, מי היו איתנו היום: אדית, טל, לי, פדריקה, עודד, אסמהאן, עבדאללה, מיכל, אימאן, רמי</div>
+                    <textarea id="speed" data-col="ספיד-דייט – את מי פגשתי ומה גיליתי"></textarea>
                 </div>
 
                 <div class="field-group">
-                    <label for="created"><span class="num">3.</span>החידה שעבדתם עליה בחדר: מה יצרתם?</label>
-                    <div class="helper-text">אפשר לכתוב את החידה, מה השתנה בה, ולהדביק קישור לאפליקציה אם יש</div>
-                    <textarea id="created" data-col="מה יצרנו בחדר"></textarea>
-                </div>
-
-                <div class="field-group">
-                    <label for="continue"><span class="num">4.</span>היית רוצה להמשיך לעבוד על החידה? איך?</label>
-                    <textarea id="continue" data-col="להמשיך לעבוד על החידה – איך"></textarea>
-                </div>
-
-                <div class="field-group">
-                    <label id="hanukkahLabel"><span class="num">5.</span>האם תגיע/י למפגש חנוכה הפרונטלי (ג' 8.12, נר חמישי, <span dir="ltr">10:00–15:00</span>)?</label>
-                    <div class="choices" role="radiogroup" aria-labelledby="hanukkahLabel">
-                        <label class="choice"><input type="radio" name="hanukkah" value="כן"> כן</label>
-                        <label class="choice"><input type="radio" name="hanukkah" value="לא"> לא</label>
-                        <label class="choice"><input type="radio" name="hanukkah" value="עוד לא יודע/ת"> עוד לא יודע/ת</label>
+                    <label id="dateLabel"><span class="num">3.</span>הדייט המתמטי</label>
+                    <div class="choices" role="radiogroup" aria-labelledby="dateLabel">
+                        <label class="choice"><input type="radio" name="dateState" value="יש לי דייט"> כבר יש לי דייט</label>
+                        <label class="choice"><input type="radio" name="dateState" value="רוצה עזרה בשיבוץ"> אשמח לעזרה בשיבוץ</label>
                     </div>
-                    <input type="text" id="hanukkahWhy" data-col="הסבר (חנוכה)" placeholder="הסבר" aria-label="הסבר">
+                    <div id="hasDate" hidden>
+                        <input type="text" id="partner" data-col="הדייט שלי" placeholder="עם מי?" aria-label="עם מי?">
+                    </div>
+                    <div id="wantsHelp" hidden>
+                        <div class="helper-text">איזו עזרה בשיבוץ היית רוצה? למשל: עם מי (מסגרת דומה, גר/ה קרוב), ועל מה היית רוצה לעבוד</div>
+                        <textarea id="interests" data-col="לשיבוץ – איזו עזרה" aria-label="איזו עזרה בשיבוץ היית רוצה?"></textarea>
+                    </div>
                 </div>
 
                 <div class="field-group">
-                    <label for="wishes"><span class="num">6.</span>האם יש משהו שהיית רוצה שנעשה בפעם הבאה?</label>
-                    <div class="helper-text">משהו שהיית רוצה להעביר / ידע שהיית רוצה לקבל / ...</div>
-                    <textarea id="wishes" data-col="רצונות לפעם הבאה"></textarea>
+                    <label for="idea"><span class="num">4.</span>רעיון ראשון לאתגר או לתוצר מהדייט (רשות)</label>
+                    <textarea id="idea" data-col="רעיון לאתגר או לתוצר"></textarea>
                 </div>
 
                 <div id="submitError" class="error-message"></div>
@@ -325,10 +319,18 @@
         // Each meeting has its own tab (TAB), prepared beforehand; every field's data-col = a column title there.
         const GOOGLE_SHEETS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxPOfPSucQ3p-Nb5J6K4ra-MxWv8JumNOjfV0TrpkNI-AK9COWuX2wHvwHvAZI5vJ30/exec";
         // Change before each meeting – saved with every answer
-        const MEETING = 'מפגש 3 · מחידה לאפליקציה (24.11)';
-        const TAB = 'רפלקציה 24.11';
+        const MEETING = 'מפגש 4 · מתהפכים ומתחברים (22.12)';
+        const TAB = 'רפלקציה 22.12';
 
         document.getElementById('meetingTag').textContent = MEETING;
+
+        // Date question: show "with whom" or "what interests you" by the choice
+        document.querySelectorAll('input[name="dateState"]').forEach(function (r) {
+            r.addEventListener('change', function () {
+                document.getElementById('hasDate').hidden = r.value !== 'יש לי דייט';
+                document.getElementById('wantsHelp').hidden = r.value !== 'רוצה עזרה בשיבוץ';
+            });
+        });
 
         const form = document.getElementById('reflectionForm');
         const submitBtn = document.getElementById('submitBtn');
@@ -353,8 +355,8 @@
 
             const answers = {};
             form.querySelectorAll('[data-col]').forEach(function (el) { answers[el.dataset.col] = el.value.trim(); });
-            const picked = form.querySelector('input[name="hanukkah"]:checked');
-            answers['מגיע/ה למפגש חנוכה (8.12)'] = picked ? picked.value : '';
+            const picked = form.querySelector('input[name="dateState"]:checked');
+            answers['דייט – מצב'] = picked ? picked.value : '';
             const formData = { form: 'reflection', tab: TAB, answers: answers };
 
             try {
