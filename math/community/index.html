@@ -43,6 +43,21 @@
         .todo-t { font-weight: 600; }
         .todo-s { font-size: 0.88rem; color: var(--text-secondary); }
 
+        /* Open a window: the live sign-up table (Google Doc) */
+        .window { padding: 18px 22px; }
+        .window-text { font-size: 0.95rem; max-width: 720px; }
+        .window-frame {
+            display: block; width: 100%; height: 420px; margin: 14px 0; border: 1px solid var(--border-color);
+            border-radius: var(--radius-md); background: #fff;
+        }
+        .window-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+        .window-guide { margin-top: 14px; border-top: 1px solid var(--border-color); padding-top: 12px; }
+        .window-guide summary { cursor: pointer; font-weight: 600; color: var(--primary); }
+        .window-guide h3 { font-size: 1rem; color: var(--accent-warm); margin: 14px 0 4px; }
+        .window-guide p, .window-guide li { font-size: 0.93rem; max-width: 760px; }
+        .window-guide ul, .window-guide ol { padding-inline-start: 22px; }
+        .window-guide li + li { margin-top: 4px; }
+
         /* Spaces */
         .spaces { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
         .space {
@@ -77,6 +92,9 @@
             .next-actions, .next-actions .pill-btn { width: 100%; }
             .next-actions .pill-btn { justify-content: center; }
             .todo .pill-btn { width: 100%; justify-content: center; }
+            .window { padding: 16px; }
+            .window-frame { height: 360px; }
+            .window-actions .pill-btn { width: 100%; justify-content: center; }
         }
     </style>
 </head>
@@ -112,6 +130,62 @@
             <section class="sec" id="todoSec">
                 <h2>למילוי</h2>
                 <div id="todo"></div>
+            </section>
+
+            <section class="sec" id="windowSec">
+                <h2>פותחים חלון</h2>
+                <div class="box window">
+                    <p class="window-text">בכל מפגש אחת או אחד מאיתנו פותחים חלון לכיתה: הצלחה, אתגר או דילמה (כ-7 דקות),
+                        ואנחנו חושבים יחד כ"חברים ביקורתיים" (כ-13 דקות). בוחרים תאריך פנוי ונרשמים בטבלה.</p>
+                    <iframe class="window-frame" title="טבלת ההרשמה לפותחים חלון" loading="lazy"
+                        src="https://docs.google.com/document/d/1bBYa79LkbNHF_tJzPP4V9Z3XmLIwpxgzUMMqfJX9jv8/preview"></iframe>
+                    <div class="window-actions">
+                        <a class="pill-btn" href="https://docs.google.com/document/d/1bBYa79LkbNHF_tJzPP4V9Z3XmLIwpxgzUMMqfJX9jv8/edit" target="_blank" rel="noopener">להרשמה בטבלה</a>
+                    </div>
+                    <details class="window-guide">
+                        <summary>למציגים: פותחים חלון</summary>
+                        <h3>מטרות</h3>
+                        <ul>
+                            <li>לשתף את חברי הקהילה בעשייה מתוך הכיתה: הצלחות, אתגרים ודילמות.</li>
+                            <li>לקיים חקירה משותפת: לחשוב יחד עם חברי הקהילה כדי לקדם את ההוראה, ולאפשר לכל חברי הקהילה לצמוח וללמוד מתוך הסוגיה שהוצגה.</li>
+                        </ul>
+                        <h3>מה מציגים?</h3>
+                        <ol>
+                            <li><b>ההקשר והכוונה:</b> פעילות / מערך שיעור / דוגמה לכלי הערכה / דילמה; שכבת גיל וסוג מסגרת; מטרות הפעילות.</li>
+                            <li><b>עדויות מהשטח:</b> להביא את הכיתה למפגש.</li>
+                            <li><b>נקודת המבט שלי:</b> מה עבד טוב? מה פחות? איפה הפערים בין התכנון לבין הביצוע? מה הייתי משנה בדיעבד?</li>
+                            <li><b>מיקוד המבט (הזמנה לחשיבה המשותפת):</b> דילמה ספציפית או סוגיה שחשוב לי לקבל עליה התייחסות מחברי הקהילה.</li>
+                        </ol>
+                        <h3>מסגרת הזמן</h3>
+                        <p>כ-7 דקות הצגה, כ-13 דקות דיון.</p>
+                    </details>
+                    <details class="window-guide">
+                        <summary>לכולנו: מביטים מהחלון (שותפים לחקירה)</summary>
+                        <h3>מה התפקיד?</h3>
+                        <p>להיות "חברים ביקורתיים" (Critical Friends). אנחנו לא כאן כדי לתת ציונים, אלא כדי להציע זוג עיניים נוסף:
+                            לזהות דברים שהמציג/ה אולי לא ראה/תה, ולשאול שאלות שמקדמות חשיבה. המטרה אינה סבב של "שאלות ותשובות",
+                            אלא להעלות תהיות, מחשבות ושאלות שפותחות מרחב לחשיבה משותפת ומציעות זוויות ראייה חדשות לכולנו.</p>
+                        <h3>מה עושים?</h3>
+                        <p>כדי שהשיח יהיה מפרה, ננסה להימנע משיפוט ולעבור להתבוננות:</p>
+                        <ul>
+                            <li><b>שיפוט (סוגר שיח):</b> טעם אישי, מחמאות או ביקורת. למשל: "פעילות מקסימה!", "זה היה משעמם לתלמידים", "חבל שלא עשית..."</li>
+                            <li><b>התבוננות (פותחת שיח):</b> תיאור עובדתי, פרשנות ושאלות. למשל: "ראיתי שחלק מהתלמידים...", "הנתונים הראו פער בין...", "אני סקרנית לגבי הבחירה ב..."</li>
+                        </ul>
+                        <h3>איך עושים?</h3>
+                        <ul>
+                            <li><b>שיקוף (מראה):</b> מה ראיתי או שמעתי? נצמדים לעובדות, לציטוטים ולנתונים שהוצגו.</li>
+                            <li><b>הזמנה לחשיבה משותפת (המיקוד):</b> מתייחסים לדילמה או לסוגיה שהמציג/ה ביקש/ה שנאיר עליה זרקור.</li>
+                            <li><b>זוויות ראייה חדשות (במקום תשובות):</b> לא "לתחקר" את המציג/ה, אלא להעניק נקודת מבט רעננה.
+                                השערות: "אולי מה שגרם לקושי היה..."; שאלות להרהור: "מעניין לחשוב איך זה היה נראה אילו..."</li>
+                        </ul>
+                        <h3>חיבורים ויישום</h3>
+                        <ul>
+                            <li>איפה המקרה פוגש אותי? איזה זיכרון, חוויה או דילמה דומה מהכיתה שלי זה הציף בי?</li>
+                            <li>צידה לדרך: נהדר לרצות לאמץ את הפעילות (וזו מחמאה למציג/ה!), אבל נסו לנסח: מהו העיקרון שהפך אותה למוצלחת? ואיך הייתי מתאים/ה אותה להקשר שלי?</li>
+                            <li>משפטים שעוזרים להתחיל: "מהזווית שלי זה נראה ש...", "הנתונים גרמו לי לחשוב על...", "השערה שאפשר לבדוק היא...", "אני לוקח/ת מפה את הרעיון של..."</li>
+                        </ul>
+                    </details>
+                </div>
             </section>
 
             <section class="sec">
@@ -159,10 +233,8 @@
               links: [{ t: 'מצגת המפגש', u: '../materials/' }] },
             { date: '2026-11-10', kind: 'zoom', title: 'מפגש מקוון 2 · אתגרי מחוננים',
               words: 'פתרנו יחד את ציטוט המתמטיקאי/ת הראשון, שיתפנו סיפורים מהכיתה בלוח האתגרים, ושוחחנו במליאה על אופני האיתור של מחוננים.',
-              links: [{ t: 'ציטוט המתמטיקאי/ת 1', u: '../quotes/1/' }, { t: 'לוח האתגרים', u: '../challenges/' }],
-              reflection: true },
-            { date: '2026-11-24', kind: 'zoom', title: 'מפגש מקוון 3' },
-            { date: '2026-12-08', kind: 'f2f', title: 'מפגש חנוכה (נר חמישי) · פנים אל פנים', time: '10:00–15:00' },
+              links: [{ t: 'ציטוט המתמטיקאי/ת 1', u: '../quotes/1/' }, { t: 'לוח האתגרים', u: '../challenges/' }] },
+            { date: '2026-11-24', kind: 'zoom', title: 'מפגש מקוון 3 · מחידה לאפליקציה', reflection: true },
             { date: '2026-12-22', kind: 'zoom', title: 'מפגש מקוון 4' },
             { date: '2026-12-29', kind: 'date', title: 'דייט מתמטי · מפגש בצמדים', time: 'מועד גמיש' },
             { date: '2027-01-05', kind: 'zoom', title: 'מפגש מקוון 5' },
